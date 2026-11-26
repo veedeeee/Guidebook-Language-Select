@@ -1,0 +1,18 @@
+{
+  "screen.guidebook_language_select.title": "ガイドブックの言語設定",
+  "screen.guidebook_language_select.hint": "ガイドブックで利用できる言語を選んでください。",
+  "screen.guidebook_language_select.follow_game": "Minecraft の言語に従う",
+  "screen.guidebook_language_select.empty": "利用できるガイドブック言語が見つかりませんでした。",
+  "screen.guidebook_language_select.unavailable": "保存済みの言語（%s）は現在利用できません。",
+  "screen.guidebook_language_select.apply": "適用",
+  "screen.guidebook_language_select.starting": "ガイドブックの言語を変更しています…",
+  "screen.guidebook_language_select.complete": "ガイドブックの言語を変更しました。",
+  "screen.guidebook_language_select.failed": "言語を変更できませんでした。ログを確認してください。",
+  "screen.guidebook_language_select.report.title": "ガイドブックの言語変更結果",
+  "screen.guidebook_language_select.report.supported": "以下の MOD は %s に対応",
+  "screen.guidebook_language_select.report.fallback": "元の言語で表示",
+  "screen.guidebook_language_select.report.partial": "%s（一部は元の言語）",
+  "screen.guidebook_language_select.report.guide": "ガイド: %s",
+  "screen.guidebook_language_select.report.contribution": "ガイド: %s（%s のページ）",
+  "screen.guidebook_language_select.report.none": "なし"
+}

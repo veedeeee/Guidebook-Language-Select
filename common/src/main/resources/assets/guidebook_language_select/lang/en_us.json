@@ -1,0 +1,18 @@
+{
+  "screen.guidebook_language_select.title": "Guidebook Language Select",
+  "screen.guidebook_language_select.hint": "Choose a language available in at least one guide.",
+  "screen.guidebook_language_select.follow_game": "Follow Minecraft language",
+  "screen.guidebook_language_select.empty": "No guide languages found.",
+  "screen.guidebook_language_select.unavailable": "Saved language (%s) is no longer available.",
+  "screen.guidebook_language_select.apply": "Apply",
+  "screen.guidebook_language_select.starting": "Applying guidebook language...",
+  "screen.guidebook_language_select.complete": "Guidebook language applied.",
+  "screen.guidebook_language_select.failed": "Could not apply guidebook language. See the log.",
+  "screen.guidebook_language_select.report.title": "Guidebook Language Results",
+  "screen.guidebook_language_select.report.supported": "%s is supported by below MODs",
+  "screen.guidebook_language_select.report.fallback": "Shown in the original language",
+  "screen.guidebook_language_select.report.partial": "%s (partly in the original language)",
+  "screen.guidebook_language_select.report.guide": "Guide: %s",
+  "screen.guidebook_language_select.report.contribution": "Guide: %s (pages from %s)",
+  "screen.guidebook_language_select.report.none": "None"
+}

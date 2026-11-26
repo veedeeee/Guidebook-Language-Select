@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "wtf.vd.guidelang.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "PatchouliBookLanguageMixin",
+    "GuideMeLanguageMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,16 @@
+plugins {
+  id 'java-library'
+}
+
+java {
+  toolchain.languageVersion = JavaLanguageVersion.of(project.name == 'neoforge' ? 21 : 17)
+  withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+  options.encoding = 'UTF-8'
+}
+
+tasks.withType(Jar).configureEach {
+  from(rootProject.files('LICENSE', 'COPYING'))
+}

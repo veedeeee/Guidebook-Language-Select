@@ -1,0 +1,33 @@
+plugins {
+  id 'multiloader-common'
+}
+
+evaluationDependsOn(':common')
+def shared = project(':common').sourceSets.main
+sourceSets.main {
+  java.srcDirs(shared.java.srcDirs)
+  java.srcDir(project(':common').file('src/client/java'))
+  resources.srcDirs(shared.resources.srcDirs)
+}
+
+def minecraftVersion = providers.gradleProperty("${project.name}_minecraft_version").get()
+def modMetadata = [
+  mod_id: mod_id,
+  mod_name: mod_name,
+  mod_license: mod_license,
+  mod_description: mod_description,
+  mod_version: version,
+  minecraft_version: minecraftVersion
+]
+
+base {
+  archivesName = "${mod_id}-${project.name}-${minecraftVersion}"
+}
+
+tasks.named('processResources') {
+  inputs.properties(modMetadata)
+  from(rootProject.file('images/mod_logo.png'))
+  filesMatching(['META-INF/mods.toml', 'META-INF/neoforge.mods.toml']) {
+    expand(modMetadata)
+  }
+}
