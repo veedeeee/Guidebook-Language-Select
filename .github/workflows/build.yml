@@ -1,0 +1,80 @@
+name: Build
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      release:
+        type: boolean
+        default: false
+    outputs:
+      version:
+        value: ${{ jobs.build.outputs.version }}
+      forge_game_version:
+        value: ${{ jobs.build.outputs.forge_game_version }}
+      neoforge_game_version:
+        value: ${{ jobs.build.outputs.neoforge_game_version }}
+      forge_file:
+        value: ${{ jobs.build.outputs.forge_file }}
+      neoforge_file:
+        value: ${{ jobs.build.outputs.neoforge_file }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.metadata.outputs.version }}
+      forge_game_version: ${{ steps.metadata.outputs.forge_game_version }}
+      neoforge_game_version: ${{ steps.metadata.outputs.neoforge_game_version }}
+      forge_file: ${{ steps.metadata.outputs.forge_file }}
+      neoforge_file: ${{ steps.metadata.outputs.neoforge_file }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: ${{ inputs.release && '0' || '1' }}
+          persist-credentials: false
+
+      - name: Read build metadata
+        id: metadata
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ inputs.release && github.ref_name || '' }}
+        run: bash .github/scripts/build-metadata.sh
+
+      - name: Set up Java 17 and 21
+        uses: actions/setup-java@03ad4de0992f5dab5e18fcb136590ce7c4a0ac95 # v5.6.0
+        with:
+          distribution: temurin
+          java-version: |
+            17
+            21
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@3f131e8634966bd73d06cc69884922b02e6faf92 # v6.2.0
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/master' }}
+
+      - name: Build and test both loaders
+        run: bash gradlew build --console=plain
+
+      - name: Upload Forge JAR
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: forge-jar
+          path: forge/build/libs/${{ steps.metadata.outputs.forge_file }}
+          if-no-files-found: error
+
+      - name: Upload NeoForge JAR
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: neoforge-jar
+          path: neoforge/build/libs/${{ steps.metadata.outputs.neoforge_file }}
+          if-no-files-found: error
